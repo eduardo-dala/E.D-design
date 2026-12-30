@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#191C21">
+  <meta name="description" content="É.D DESIGN - A sua marca com a nossa assinatura. Branding, criação de logo, social media, flyers e design para estamparia. Huambo, Angola.">
+  <title>É.D DESIGN | A sua marca com a nossa assinatura</title>
+  <style>
+    /* PALETA É.D REFINADA - by Designer
+       Creme: #FAF6EE - fundo leve
+       Areia: #CBBFA8 - detalhes suaves
+       Dourado: #B08D3E - dourado sóbrio, premium
+       Dourado escuro: #8A6D2B - só para texto pequeno / hover
+       Preto Noturno: #191C21 - fundo escuro quente
+       Texto claro: #1E2126 - contraste alto no creme
+       Texto escuro: #F7F2E8 - contraste alto no preto
+    */
+    :root{
+      --bg:#FAF6EE; --surface:#FFFFFF; --surface-soft:#F1EADA;
+      --text:#1E2126; --muted:#5E5A51; --primary:#B08D3E; --primary-2:#8A6D2B;
+      --gold:#B08D3E; --sand:#CBBFA8; --line:#E6DDCB;
+      --shadow:0 12px 32px rgba(30,33,38,.07);
+      --header:rgba(250,246,238,.92);
+      --radius:20px;
+    }
+    body.dark{
+      --bg:#191C21; --surface:#21252C; --surface-soft:#2A2E36;
+      --text:#F7F2E8; --muted:#B9B0A0; --primary:#C6A85C; --primary-2:#D9BE7E;
+      --line:#33373F; --shadow:0 12px 32px rgba(0,0,0,.35);
+      --header:rgba(25,28,33,.92);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .25s,color .25s}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1120px,calc(100% - 40px));margin:0 auto}
+    /* HEADER - mais leve */
+    .site-header{position:sticky;top:0;z-index:50;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:44px;width:auto;display:block}
+    .brand img.logo-dark{display:none}
+    body.dark .brand img.logo-light{display:none}
+    body.dark .brand img.logo-dark{display:block}
+    .brand-text{line-height:1.1}
+    .brand-text b{font-size:15px;letter-spacing:.2px}
+    .brand-text small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.4px;margin-top:3px}
+    .nav-links{display:flex;align-items:center;gap:22px}
+    .nav-links a{color:var(--muted);font-size:13px;font-weight:600}
+    .nav-links a:hover,.nav-links a.active{color:var(--primary-2)}
+    body.dark .nav-links a:hover,body.dark .nav-links a.active{color:var(--primary)}
+    .nav-actions{display:flex;gap:9px;align-items:center}
+    .icon-btn,.menu-btn{width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+    .menu-btn{display:none;font-size:20px}
+    /* HERO */
+    .hero{padding:72px 0 60px;overflow:hidden;background:linear-gradient(180deg,var(--bg),var(--surface-soft))}
+    body.dark .hero{background:linear-gradient(180deg,#191C21,#21252C)}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--primary-2);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+    body.dark .eyebrow{color:var(--primary)}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--primary)}
+    h1{font-size:clamp(42px,6vw,62px);line-height:1.05;letter-spacing:-1.8px;margin:16px 0 12px;color:var(--text)}
+    h1 span{color:var(--primary-2)}
+    body.dark h1 span{color:var(--primary)}
+    .hero-role{font-size:clamp(18px,2.5vw,22px);font-weight:700;margin:0 0 14px;color:var(--text)}
+    .hero-copy{max-width:620px;color:var(--muted);font-size:16px;margin:0}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .badge{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:11px;font-weight:700;color:var(--text)}
+    .hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:12px;padding:13px 19px;font-weight:750;font-size:13px;cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .btn-primary{color:#191C21;background:#B08D3E;border-color:#B08D3E}
+    .btn-primary:hover{background:#9A7A34}
+    body.dark .btn-primary{background:#C6A85C;color:#191C21}
+    .btn-secondary{color:var(--text);background:var(--surface);border-color:var(--line)}
+    .hero-photo-wrap{position:relative;display:grid;place-items:center;min-height:340px}
+    .hero-photo-orbit{width:285px;height:285px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(176,141,62,.30);background:radial-gradient(circle,var(--surface) 0 48%,var(--surface-soft) 49% 70%,transparent 71%);position:relative}
+    .hero-photo-orbit:before{content:"";position:absolute;border:1px dashed rgba(176,141,62,.35);border-radius:50%;inset:-16px}
+    .hero-photo{width:178px;height:178px;border-radius:46px;transform:rotate(-3deg);object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.18);position:relative;z-index:2;border:3px solid var(--surface)}
+    .floating-tag{position:absolute;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;box-shadow:var(--shadow);font-size:11px;font-weight:750;color:var(--primary-2)}
+    body.dark .floating-tag{color:var(--primary)}
+    .tag-one{top:30px;right:0}.tag-two{bottom:48px;left:0}
+    .hero-caption{position:absolute;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:10px 15px;box-shadow:var(--shadow);font-size:12px;font-weight:750}
+    /* SECÇÕES - alternam para respirar */
+    section{padding:68px 0}
+    section:nth-of-type(3),section:nth-of-type(5){background:var(--surface-soft)}
+    body.dark section:nth-of-type(3),body.dark section:nth-of-type(5){background:#1E2229}
+    .section-head{max-width:680px;margin-bottom:32px}
+    .section-kicker{color:var(--primary-2);font-size:11px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}
+    body.dark .section-kicker{color:var(--primary)}
+    h2{font-size:clamp(29px,4vw,38px);letter-spacing:-1.1px;line-height:1.15;margin:9px 0 12px;color:var(--text)}
+    .section-desc{color:var(--muted);margin:0}
+    .panel,.service-card,.project-card,.goal-card,.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .panel{padding:27px}
+    .panel h3{margin:0 0 10px;font-size:18px;color:var(--text)}
+    .panel p{margin:0;color:var(--muted)}
+    /* SOBRE */
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+    .about-photo-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+    .about-photo-card img{width:100%;height:300px;object-fit:cover;object-position:top;display:block}
+    .about-photo-info{padding:20px 22px}
+    .about-photo-info b{display:block;font-size:16px;color:var(--text)}
+    .about-photo-info span{color:var(--muted);font-size:12px}
+    .about-photo-info p{color:var(--muted);font-size:13px;margin:10px 0 0}
+    .quick-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+    .fact{background:var(--surface-soft);padding:14px;border-radius:13px;border:1px solid var(--line)}
+    .fact strong{display:block;font-size:13px;color:var(--text)}
+    .fact span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    /* SERVIÇOS */
+    .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .service-card{padding:24px;transition:.22s}
+    .service-card:hover{transform:translateY(-3px);border-color:var(--primary)}
+    .service-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--surface-soft);color:var(--primary-2);font-size:22px;margin-bottom:14px;border:1px solid var(--line)}
+    body.dark .service-icon{color:var(--primary)}
+    .service-card h3{font-size:16px;margin:0 0 8px;color:var(--text)}
+    .service-card p{color:var(--muted);font-size:13px;margin:0 0 14px}
+    .service-list{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+    .service-list li{background:var(--surface-soft);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700;color:var(--text)}
+    .service-price{margin-top:16px;font-size:12px;font-weight:800;color:var(--primary-2)}
+    body.dark .service-price{color:var(--primary)}
+    /* PROJETOS */
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+    .project-card{overflow:hidden;transition:.22s}
+    .project-card:hover{transform:translateY(-3px);border-color:var(--primary)}
+    .project-visual{min-height:170px;display:grid;place-items:center;color:#F7F2E8;background:#191C21;position:relative;overflow:hidden;font-size:30px;font-weight:800;letter-spacing:-0.5px}
+    .project-visual span{position:relative;z-index:1}
+    .project-visual:before{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(198,168,92,.35);border-radius:50%;right:-30px;top:-30px}
+    .project-visual:after{content:"É.D";position:absolute;left:16px;bottom:10px;font-size:11px;letter-spacing:2px;color:rgba(198,168,92,.70);font-weight:800}
+    .project-content{padding:19px}
+    .project-content h3{margin:0 0 7px;font-size:16px;color:var(--text)}
+    .project-content p{color:var(--muted);margin:0 0 13px;font-size:12px}
+    .project-meta{display:flex;justify-content:space-between;gap:8px}
+    .project-type{color:var(--primary-2);font-size:10px;font-weight:800}
+    body.dark .project-type{color:var(--primary)}
+    .project-state{color:var(--muted);font-size:10px}
+    .projects-note{color:var(--muted);font-size:12px;margin-top:16px;text-align:center}
+    /* OBJETIVOS - mais suave */
+    .vision-box{padding:32px;border-radius:var(--radius);color:#F7F2E8;background:#22262E;position:relative;overflow:hidden;border:1px solid #33373F}
+    .vision-box:after{content:"É.D";position:absolute;right:20px;bottom:-50px;font-size:160px;font-weight:900;opacity:.06}
+    .vision-box h3{margin:0 0 12px;font-size:24px;position:relative;z-index:1}
+    .vision-box p{max-width:740px;margin:0;color:#D8D0BF;position:relative;z-index:1}
+    .goal-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px;position:relative;z-index:1}
+    .goal-item{border:1px solid rgba(203,191,168,.25);background:rgba(255,255,255,.05);border-radius:12px;padding:12px;font-size:12px;font-weight:650}
+    /* CONTACTOS */
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .contact-card{padding:20px;transition:.22s}
+    .contact-card:hover{transform:translateY(-3px);border-color:var(--primary)}
+    .contact-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-soft);color:var(--primary-2);font-weight:900;margin-bottom:13px;border:1px solid var(--line)}
+    body.dark .contact-icon{color:var(--primary)}
+    .contact-card h3{font-size:14px;margin:0 0 4px;color:var(--text)}
+    .contact-card p{color:var(--muted);font-size:11px;margin:0 0 10px;overflow-wrap:anywhere}
+    .contact-card a{color:var(--primary-2);font-size:11px;font-weight:800}
+    body.dark .contact-card a{color:var(--primary)}
+    .contact-note{color:var(--muted);font-size:11px;margin-top:16px}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+    .footer-inner img{height:30px;width:auto}
+    .back-top{position:fixed;right:20px;bottom:20px;width:45px;height:45px;border:0;border-radius:14px;color:#191C21;background:var(--primary);box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s;z-index:40;font-size:18px}
+    .back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:16px 22px 20px;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;box-shadow:var(--shadow)}
+      .nav-links.open{display:flex}.nav-links a{padding:11px 4px}.menu-btn{display:grid}
+      .hero-grid{grid-template-columns:1fr;gap:25px}.hero{padding-top:42px}
+    }
+    @media(max-width:620px){
+      .container{width:min(100% - 28px,1120px)}section{padding:52px 0}
+      .services-grid,.projects-grid,.contact-grid,.about-grid{grid-template-columns:1fr}
+      .quick-facts,.goal-list{grid-template-columns:1fr 1fr}
+      .about-photo-card img{height:260px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="É.D DESIGN, início">
+        <img class="logo-light" src="assets/logo-claro.png" alt="É.D DESIGN">
+        <img class="logo-dark" src="assets/logo-escuro.png" alt="É.D DESIGN">
+        <span class="brand-text"><b>É.D DESIGN</b><small>A SUA MARCA COM A NOSSA ASSINATURA</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#objetivos">Objetivos</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">☾</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <span class="eyebrow">Branding · Design · Huambo</span>
+          <h1>A sua marca com a <span>nossa assinatura.</span></h1>
+          <p class="hero-role">É.D DESIGN - por Eduardo Dala, dono da marca.</p>
+          <p class="hero-copy">Não faço só um logo bonito. Faço a sua marca ser lembrada. Branding, logo, social media, flyers e design para estamparia - tudo com uma assinatura só: a minha, ao serviço da sua marca.</p>
+          <div class="hero-badges">
+            <span class="badge">✦ Branding completo</span>
+            <span class="badge">✦ Logo que vende</span>
+            <span class="badge">✦ Entrega rápida</span>
+          </div>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="https://wa.me/244000000000?text=Olá%20É.D%20DESIGN!%20Quero%20um%20orçamento%20para%20a%20minha%20marca." target="_blank" rel="noopener">Pedir orçamento no WhatsApp ↗</a>
+            <a class="btn btn-secondary" href="#servicos">Ver serviços</a>
+            <a class="btn btn-secondary" href="#projetos">Ver projetos</a>
+          </div>
+          <p style="color:var(--muted);font-size:12px;margin-top:16px">📍 Huambo, Angola · Trabalho para todo Angola · Resposta em menos de 24h</p>
+        </div>
+        <div class="hero-photo-wrap reveal">
+          <span class="floating-tag tag-one">Branding</span>
+          <div class="hero-photo-orbit"><img class="hero-photo" src="assets/eddesign.jpg" alt="É.D DESIGN"></div>
+          <span class="floating-tag tag-two">Design que aproxima</span>
+          <div class="hero-caption"> · Cuidamos da Sua Marca ·</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">01 · Sobre a marca</span>
+          <h2>É.D não é só um logo. É uma assinatura.</h2>
+          <p class="section-desc">A história da marca e quem está por trás dela.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel reveal">
+            <h3>Sobre a É.D DESIGN</h3>
+            <p>A É.D DESIGN nasceu em Huambo com uma ideia simples: em Angola há muitas marcas boas, mas poucas marcas lembradas. Eu crio identidades que o cliente não esquece - logo, cores, padrões, flyers, redes sociais e estamparia, tudo com a mesma assinatura, tudo padronizado.</p>
+            <p style="margin-top:12px">Quando assino uma marca, assumo ela como minha. Por isso o slogan: <b style="color:var(--primary-2)">a sua marca com a nossa assinatura.</b></p>
+            <div class="quick-facts">
+              <div class="fact"><strong>Marca</strong><span>É.D DESIGN</span></div>
+              <div class="fact"><strong>Dono</strong><span>Eduardo Dala</span></div>
+              <div class="fact"><strong>Localização</strong><span>Huambo, Angola</span></div>
+              <div class="fact"><strong>Slogan</strong><span>A sua marca com a nossa assinatura</span></div>
+
+            </div>
+          </article>
+          <article class="panel about-photo-card reveal">
+            <img src="assets/foto-eduardo.jpg" alt="Eduardo Dala">
+            <div class="about-photo-info">
+              <b>Eduardo Dala</b>
+              <span>Dono e Designer da É.D DESIGN · Huambo</span>
+              <p>Sou Eduardo Dala, dono da É.D DESIGN. Não sou só designer, sou quem assina a tua marca. Acompanho o projeto do início ao fim - da ideia ao logo, do logo à t-shirt, da t-shirt ao Instagram.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">02 · Serviços</span>
+          <h2>O que a É.D DESIGN faz pela sua marca.</h2>
+          <p class="section-desc">Escolhe o serviço. O resto é comigo.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="service-icon">✦</div><h3>Branding Completo</h3><p>Identidade completa da sua marca: logo, cores, tipografia, padrões, manual. A sua marca padronizada, do cartão ao Instagram.</p><ul class="service-list"><li>Logo</li><li>Paleta</li><li>Manual</li><li>Padrões</li></ul><div class="service-price">Pedir orçamento →</div></article>
+          <article class="service-card reveal"><div class="service-icon">É.D</div><h3>Criação de Logo</h3><p>Logo que lembra, não só que enfeita. Versão para fundo claro, versão para fundo escuro, versão para estampar.</p><ul class="service-list"><li>Logo principal</li><li>Logo escuro</li><li>Logo claro</li><li>Mockup</li></ul><div class="service-price">Pedir orçamento →</div></article>
+          <article class="service-card reveal"><div class="service-icon">◎</div><h3>Gestão de Social Media</h3><p>Gestão de redes sociais com design padronizado. Posts, stories, capas, destaques - tudo com a cara da sua marca, sempre igual.</p><ul class="service-list"><li>Posts</li><li>Stories</li><li>Capas</li><li>Planeamento</li></ul><div class="service-price">Pedir orçamento →</div></article>
+          <article class="service-card reveal"><div class="service-icon">▭</div><h3>Flyers & Design Gráfico</h3><p>Flyers que fazem parar o dedo. Cartões, menus, convites, banners, tudo pronto para imprimir ou postar.</p><ul class="service-list"><li>Flyer</li><li>Cartão</li><li>Banner</li><li>Menu</li></ul><div class="service-price">Pedir orçamento →</div></article>
+          <article class="service-card reveal"><div class="service-icon">◈</div><h3>Design para Estamparia</h3><p>Design pronto para estampar: t-shirts, bonés, canecas, tote bags, uniformes. Arte em vetor, cores certas para impressão.</p><ul class="service-list"><li>T-shirt</li><li>Boné</li><li>Caneca</li><li>Uniforme</li></ul><div class="service-price">Pedir orçamento →</div></article>
+          <article class="service-card reveal"><div class="service-icon">✎</div><h3>Pacote Marca Completa</h3><p>O pacote para quem está a começar: Logo + Branding + Flyer + 5 posts para Instagram + Design de t-shirt. Tudo de uma vez, tudo padronizado.</p><ul class="service-list"><li>Logo</li><li>Branding</li><li>Flyer</li><li>5 Posts</li><li>T-shirt</li></ul><div class="service-price">Pacote mais pedido →</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">03 · Projetos da marca</span>
+          <h2>Trabalhos assinados pela É.D.</h2>
+          <p class="section-desc">Vais colocar aqui os teus projetos reais depois. Por agora, deixei o espaço pronto.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal"><div class="project-visual"><span>É.D DESIGN</span></div><div class="project-content"><h3>Projeto 1 - Coloca aqui o nome</h3><p>Descreve aqui: o que fizeste, para quem, o que entregaste.</p><div class="project-meta"><span class="project-type">BRANDING</span><span class="project-state">Huambo</span></div></div></article>
+          <article class="project-card reveal"><div class="project-visual"><span>LOGO</span></div><div class="project-content"><h3>Projeto 2 - Coloca aqui o nome</h3><p>Descreve aqui o projeto de logo, flyer ou social media.</p><div class="project-meta"><span class="project-type">LOGO</span><span class="project-state">Huambo</span></div></div></article>
+          <article class="project-card reveal"><div class="project-visual"><span>FLYER</span></div><div class="project-content"><h3>Projeto 3 - Coloca aqui o nome</h3><p>Descreve aqui o flyer ou design que fizeste.</p><div class="project-meta"><span class="project-type">FLYER</span><span class="project-state">Huambo</span></div></div></article>
+          <article class="project-card reveal"><div class="project-visual"><span>T-SHIRT</span></div><div class="project-content"><h3>Projeto 4 - Coloca aqui o nome</h3><p>Descreve aqui o design para estamparia.</p><div class="project-meta"><span class="project-type">ESTAMPARIA</span><span class="project-state">Huambo</span></div></div></article>
+        </div>
+        <p class="projects-note">Para adicionar um projeto: duplica um bloco &lt;article class="project-card"&gt; e troca o nome, a descrição e o tipo.</p>
+      </div>
+    </section>
+
+    <section id="objetivos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">04 · Objetivos da marca</span>
+          <h2>Para onde vai a É.D DESIGN.</h2>
+        </div>
+        <div class="vision-box reveal">
+          <h3>A visão: Marcas angolanas lembradas.</h3>
+          <p>A É.D DESIGN existe para que marcas de Huambo e de todo Angola deixem de ser só mais uma. Quero que cada marca que assino seja reconhecida só pela cor, só pelo padrão, só pela forma - sem precisar ler o nome.</p>
+          <div class="goal-list">
+            <div class="goal-item">✓ Tornar a É.D a referência em branding em Huambo</div>
+            <div class="goal-item">✓ Criar 50 marcas padronizadas e lembradas</div>
+            <div class="goal-item">✓ Lançar pacotes de branding para pequenos negócios</div>
+            <div class="goal-item">✓ Levar design elegante angolano para fora de Angola</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contactos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">05 · Contactos</span>
+          <h2>Vamos assinar a tua marca?</h2>
+          <p class="section-desc">Fala comigo direto. Manda a ideia, eu devolvo a marca.</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card reveal"><div class="contact-icon">W</div><h3>WhatsApp</h3><p>Orçamento rápido, resposta em menos de 24h.</p><a href="https://wa.me/244000000000?text=Olá%20É.D%20DESIGN!%20Quero%20um%20orçamento." target="_blank" rel="noopener">Abrir WhatsApp ↗</a></article>
+          <article class="contact-card reveal"><div class="contact-icon">IG</div><h3>Instagram</h3><p>Ver trabalhos, posts e bastidores da marca.</p><a href="https://instagram.com/seja_autentic0" target="_blank" rel="noopener">@seja_autentic0 ↗</a></article>
+          <article class="contact-card reveal"><div class="contact-icon">F</div><h3>Facebook</h3><p>Página oficial da É.D DESIGN.</p><a href="https://facebook.com/" target="_blank" rel="noopener">Abrir Facebook ↗</a></article>
+          <article class="contact-card reveal"><div class="contact-icon">GH</div><h3>GitHub</h3><p>Projetos e código, quando houver.</p><a href="https://github.com/" target="_blank" rel="noopener">Abrir GitHub ↗</a></article>
+          <article class="contact-card reveal"><div class="contact-icon">IN</div><h3>LinkedIn</h3><p>Perfil profissional de Eduardo Dala.</p><a href="https://linkedin.com/" target="_blank" rel="noopener">Abrir LinkedIn ↗</a></article>
+          <article class="contact-card reveal"><div class="contact-icon">📍</div><h3>Localização</h3><p>Huambo, Angola · Trabalho para todo Angola.</p><a href="https://wa.me/244000000000" target="_blank" rel="noopener">Falar agora ↗</a></article>
+        </div>      
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span style="display:flex;align-items:center;gap:10px">
+        <img src="assets/logo-claro.png" alt="É.D DESIGN" style="display:block">
+        <span>© 2026 É.D DESIGN · Eduardo Dala · Huambo, Angola</span>
+      </span>
+      <span>A sua marca com a nossa assinatura.</span>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('ed-theme');
+    if(savedTheme === 'dark') document.body.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('ed-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      themeToggle.textContent = document.body.classList.contains('dark') ? '☀' : '☾';
+    });
+    if(document.body.classList.contains('dark')) themeToggle.textContent = '☀';
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 500));
+    backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = 'inicio';
+      sections.forEach(s => { if(window.scrollY >= s.offsetTop - 140) current = s.id; });
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+    });
+  </script>
+</body>
+</html>
